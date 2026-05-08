@@ -1,0 +1,48 @@
+# configs/syngen_tune_medical.yaml
+# All hyperparameters for Medical domain — Section V-A, 5.1.1, 5.1.2
+
+domain: medical
+tokenizer: bert-base-uncased
+max_length: 256
+lowercase: true
+num_labels: 3
+few_shot_size: 100
+
+model:
+  base_model: bert-base-uncased
+  hidden_dim: 768
+  dropout: 0.1
+
+training:
+  epochs: 10
+  batch_size: 16
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  optimizer: AdamW
+
+kg:
+  embedding_dim: 128
+  attention_layers: [8, 9, 10, 11, 12]
+  confidence_threshold: 0.75
+  ner_model: en_core_sci_lg
+
+qafm:
+  weights: {syntactic: 0.15, semantic: 0.25, domain: 0.30, factual: 0.30}
+  thresholds: {syntactic: 0.85, semantic: 0.70, domain: 0.60, factual: 0.80}
+
+afste:
+  inner_lr: 0.01
+  outer_lr: 0.001
+  lambda_min: 0.2
+  lambda_max: 0.8
+  tau_0: 1.0
+  tau_min: 0.1
+  convergence_window: 5
+  convergence_epsilon: 0.001
+
+reproducibility:
+  seed: 42
+  num_runs: 5
+  cudnn_deterministic: true
+  cudnn_benchmark: false

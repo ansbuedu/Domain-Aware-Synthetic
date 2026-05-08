@@ -1,0 +1,25 @@
+# configs/syngen_tune_technical.yaml
+domain: technical
+tokenizer: bert-base-uncased
+max_length: 256
+lowercase: false
+training:
+  epochs: 10
+  batch_size: 16
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  optimizer: AdamW
+kg:
+  embedding_dim: 128
+  attention_layers: [8, 9, 10, 11, 12]
+  confidence_threshold: 0.75
+qafm:
+  weights: {syntactic: 0.15, semantic: 0.25, domain: 0.30, factual: 0.30}
+afste:
+  inner_lr: 0.01
+  outer_lr: 0.001
+  lambda_min: 0.2
+  lambda_max: 0.8
+reproducibility:
+  seed: 42
+  num_runs: 5
